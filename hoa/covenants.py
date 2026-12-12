@@ -67,6 +67,9 @@ class Context:
     drought_declared: bool = False
     holiday_notices: dict[str, str] = field(default_factory=dict)
     root: str = "."
+    # Uncommitted path -> minutes it has been "parked on the street".
+    street_parked: dict[str, int] = field(default_factory=dict)
+    max_street_minutes: int = 30
 
 
 @dataclass
@@ -300,6 +303,49 @@ def _boat(path, lines, ctx, rule):
         )
 
 
+def _street_parking(path, lines, ctx, rule):
+    minutes = ctx.street_parked.get(path)
+    if minutes is None or minutes <= ctx.max_street_minutes:
+        return
+    yield rule.violation(
+        path, 0,
+        f"Vehicle (uncommitted change) parked on the street for "
+        f"{minutes} minutes. The limit is {ctx.max_street_minutes}. "
+        f"Vehicles belong in the garage (commit it).",
+        fp=f"{rule.article}|{path}",
+    )
+
+
+def parked_minutes(root: str, now: datetime) -> dict[str, int]:
+    """Ask git which files are modified or untracked, and how long each
+    has been sitting there. Staged files are in the driveway, which the
+    Board tolerates for now."""
+    import subprocess
+
+    try:
+        r = subprocess.run(
+            ["git", "status", "--porcelain", "-uall"],
+            capture_output=True, text=True, cwd=root, check=True)
+    except (subprocess.CalledProcessError, FileNotFoundError):
+        return {}
+    parked: dict[str, int] = {}
+    for line in r.stdout.splitlines():
+        if len(line) < 4:
+            continue
+        xy, path = line[:2], line[3:]
+        if " -> " in path:
+            path = path.split(" -> ", 1)[1]
+        path = path.strip('"')
+        if xy != "??" and xy[1] not in "MT":
+            continue
+        try:
+            mtime = os.path.getmtime(os.path.join(root, path))
+        except OSError:
+            continue
+        parked[path] = int((now.timestamp() - mtime) // 60)
+    return parked
+
+
 COVENANTS: list[Covenant] = [
     Covenant(
         "I", "Lawn Height", 25.00, ["lawn_charlotte", "ca_4735"],
@@ -365,6 +411,14 @@ COVENANTS: list[Covenant] = [
         "X", "Boats & Recreational Vehicles", 200.00, ["fl_hb1203"],
         "node_modules is a boat. No boats in the driveway.",
         _boat,
+    ),
+    Covenant(
+        "XI", "Street Parking", 75.00, ["rj_driveway", "fl_hb1203"],
+        "Uncommitted changes are vehicles parked on the street. No "
+        "vehicle may stay on the street more than 30 minutes. Vehicles "
+        "belong in the garage (committed). The driveway (staging area) "
+        "is tolerated, for now.",
+        _street_parking,
     ),
 ]
 

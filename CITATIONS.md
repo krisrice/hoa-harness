@@ -40,7 +40,7 @@ You can also run `hoa citations` or `hoa citations <key>`.
 ## `fl_hb1203`: Florida Gov. Ron DeSantis signs bill to give homeowners relief from HOA fines (HB 1203)
 
 - **Source:** [WKMG ClickOrlando, 2024-06-06](https://www.clickorlando.com/news/local/2024/06/06/florida-gov-ron-desantis-signs-bill-to-give-homeowners-relief-from-hoa-fines/)
-- **Used in:** Art. V, Art. VI, Art. X
+- **Used in:** Art. V, Art. VI, Art. X, Art. XI
 - **Summary:** Florida had to pass a law, unanimously, so HOAs would stop fining people for trash cans left out within 24 hours of collection. The law also stops fines for holiday decorations until they stay up a week past written notice, and limits bans on parking personal and work vehicles.
 
 ## `fl_hb1203_politics`: Gov. DeSantis signs bill to rein in overbearing HOAs
@@ -78,6 +78,12 @@ You can also run `hoa citations` or `hoa citations <key>`.
 - **Source:** [WCNC Charlotte](https://www.wcnc.com/article/news/local/hoas-fine-members-over-lawns-landscaping/275-374039783)
 - **Used in:** Art. I
 - **Summary:** A dispute that began with dead grass and weeds grew into more than $9,000 in dues, attorney fees, and fines, and then an HOA foreclosure. The homeowner filed for bankruptcy the day before the courthouse-steps sale.
+
+## `rj_driveway`: HOA rules prohibit parking vehicles in driveways
+
+- **Source:** [Las Vegas Review-Journal (HOA advice column)](https://www.reviewjournal.com/business/business-columns/barbara-holland/hoa-rules-prohibit-parking-vehicles-in-driveways-3582737/)
+- **Used in:** Art. XI
+- **Summary:** An HOA advice column on community rules that ban parking in your own driveway and require vehicles to be kept in the garage, with an exception only 'to the extent that garage space is available.' (The Board's 30-minute street limit is its own embellishment. Apparently banning the driveway wasn't enough.)
 
 ## `ca_4735`: California Civil Code §4735, Drought-Related Landscaping
 

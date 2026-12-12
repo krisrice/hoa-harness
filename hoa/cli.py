@@ -72,6 +72,7 @@ def run_inspection(root: str, paths: list[str] | None, letters: bool,
         drought_declared=env_flag("HOA_DROUGHT"),
         holiday_notices=ledger.data["holiday_notices"],
         root=root,
+        street_parked=covenants.parked_minutes(root, now),
     )
 
     violations: list[covenants.Violation] = []

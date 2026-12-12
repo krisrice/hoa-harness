@@ -67,6 +67,7 @@ Environment variables the Board is legally required to honor:
 | VIII | Flags & Flagpoles | Feature flags are protected; flag names over 20 chars are not | $100 | [Freedom to Display the American Flag Act](https://www.congress.gov/bill/109th-congress/house-bill/42); [Fla. Stat. §720.304](http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&URL=0700-0799/0720/Sections/0720.304.html) |
 | IX | Satellite Dishes | Dependency manifests; federally preempted, names noted | $0 (under protest) | [FCC OTARD rule, 47 CFR §1.4000](https://www.fcc.gov/media/over-air-reception-devices-rule) |
 | X | Boats & RVs | `node_modules/` parked in the driveway (`vendor/` is a protected work truck) | $200 | [Florida HB 1203](https://www.clickorlando.com/news/local/2024/06/06/florida-gov-ron-desantis-signs-bill-to-give-homeowners-relief-from-hoa-fines/) |
+| XI | Street Parking | Uncommitted changes sitting more than 30 minutes are cars parked on the street; they belong in the garage (committed) | $75 | [Las Vegas Review-Journal: "HOA rules prohibit parking vehicles in driveways"](https://www.reviewjournal.com/business/business-columns/barbara-holland/hoa-rules-prohibit-parking-vehicles-in-driveways-3582737/); [Florida HB 1203](https://www.clickorlando.com/news/local/2024/06/06/florida-gov-ron-desantis-signs-bill-to-give-homeowners-relief-from-hoa-fines/) |
 
 ### Procedures of the Board
 

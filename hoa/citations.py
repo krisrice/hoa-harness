@@ -176,6 +176,20 @@ _ALL = [
         "before the courthouse-steps sale.",
     ),
     Citation(
+        key="rj_driveway",
+        title="HOA rules prohibit parking vehicles in driveways",
+        source="Las Vegas Review-Journal (HOA advice column)",
+        url="https://www.reviewjournal.com/business/business-columns/"
+        "barbara-holland/hoa-rules-prohibit-parking-vehicles-in-"
+        "driveways-3582737/",
+        summary="An HOA advice column on community rules that ban "
+        "parking in your own driveway and require vehicles to be kept in "
+        "the garage, with an exception only 'to the extent that garage "
+        "space is available.' (The Board's 30-minute street limit is its "
+        "own embellishment. Apparently banning the driveway wasn't "
+        "enough.)",
+    ),
+    Citation(
         key="ca_4735",
         title="California Civil Code §4735, Drought-Related "
         "Landscaping",

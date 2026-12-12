@@ -89,6 +89,29 @@ class CovenantTests(unittest.TestCase):
         v = inspect("src/a.py", "FEATURE_EXTREMELY_TALL_POLE = 1\n")
         self.assertEqual(arts(v), ["VIII"])
 
+    def test_street_parking_limit(self):
+        self.assertEqual(
+            inspect("src/a.py", "x = 1\n", street_parked={"src/a.py": 29}),
+            [])
+        v = inspect("src/a.py", "x = 1\n", street_parked={"src/a.py": 45})
+        self.assertEqual(arts(v), ["XI"])
+        self.assertIn("45 minutes", v[0].detail)
+
+    def test_parked_minutes_reads_git(self):
+        import os
+        import subprocess
+        import time
+        with tempfile.TemporaryDirectory() as d:
+            subprocess.run(["git", "init", "-q"], cwd=d, check=True)
+            for name in ("old.py", "new.py"):
+                with open(os.path.join(d, name), "w") as fh:
+                    fh.write("x = 1\n")
+            hour_ago = time.time() - 3600
+            os.utime(os.path.join(d, "old.py"), (hour_ago, hour_ago))
+            parked = covenants.parked_minutes(d, datetime.now())
+            self.assertGreaterEqual(parked["old.py"], 59)
+            self.assertLess(parked["new.py"], 2)
+
     def test_node_modules_is_a_boat(self):
         v = inspect("web/node_modules", "")
         self.assertEqual(arts(v), ["X"])
