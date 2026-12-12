@@ -1,0 +1,175 @@
+/* Whispering Pines ROA: Official Stylesheet.
+   Uses only colors from the Approved Exterior Palette (Article II).
+   Any other color will be fined $1,000. */
+
+:root {
+  --greige: #d6cfc4;
+  --oatmeal: #cfc6b8;
+  --taupe: #bfb5a5;
+  --resale: #e8e2d6;
+  --committee: #f4f1ea;
+  --regret: #a39e93;
+  --mulch: #5c574f;
+  --iron: #2f2c28;
+  --violation: #8b1e1e;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--resale);
+  color: var(--iron);
+  font-family: Georgia, "Times New Roman", serif;
+  line-height: 1.6;
+}
+
+a { color: var(--violation); }
+a:hover { color: var(--iron); }
+
+code, pre, .mono {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 1.25rem; }
+
+/* ---- Masthead ---------------------------------------------------- */
+.masthead {
+  background: var(--iron);
+  color: var(--resale);
+  border-bottom: 6px double var(--taupe);
+}
+.masthead .wrap {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; padding-top: .75rem; padding-bottom: .75rem;
+}
+.masthead .seal { font-variant: small-caps; letter-spacing: .08em; }
+.masthead nav a {
+  color: var(--greige); text-decoration: none; margin-left: 1rem;
+  font-size: .95rem;
+}
+.masthead nav a:hover { color: var(--committee); text-decoration: underline; }
+
+/* ---- Hero -------------------------------------------------------- */
+.hero { text-align: center; padding: 4rem 0 3rem; }
+.hero .est {
+  font-variant: small-caps; letter-spacing: .2em; color: var(--mulch);
+}
+.hero h1 {
+  font-size: clamp(2rem, 5vw, 3.4rem); margin: .25rem 0; line-height: 1.15;
+}
+.hero .tagline { font-style: italic; font-size: 1.25rem; color: var(--mulch); }
+.hero p.lede { max-width: 44rem; margin: 1.5rem auto; font-size: 1.1rem; }
+.btn {
+  display: inline-block; padding: .7rem 1.4rem; margin: .3rem;
+  border: 2px solid var(--iron); background: var(--iron);
+  color: var(--committee); text-decoration: none; font-weight: bold;
+}
+.btn.secondary { background: transparent; color: var(--iron); }
+.btn:hover { background: var(--violation); border-color: var(--violation);
+  color: var(--committee); }
+
+/* ---- Sections ---------------------------------------------------- */
+section { padding: 3rem 0; }
+section.alt { background: var(--greige); }
+h2 {
+  font-variant: small-caps; letter-spacing: .05em; font-size: 2rem;
+  border-bottom: 2px solid var(--taupe); padding-bottom: .3rem;
+}
+.fine-print { font-size: .85rem; color: var(--mulch); }
+
+/* ---- Violation notice ------------------------------------------- */
+.notice {
+  background: var(--committee);
+  border: 1px solid var(--regret);
+  box-shadow: 6px 6px 0 var(--taupe);
+  padding: 2rem 2.25rem;
+  max-width: 44rem; margin: 0 auto; position: relative;
+}
+.notice .stamp {
+  position: absolute; top: 1.5rem; right: 1.5rem; transform: rotate(8deg);
+  border: 3px solid var(--violation); color: var(--violation);
+  padding: .2rem .6rem; font-weight: bold; letter-spacing: .1em;
+  font-family: ui-monospace, Menlo, monospace;
+}
+.notice h3 { margin-top: 0; letter-spacing: .1em; }
+.notice dl { display: grid; grid-template-columns: max-content 1fr;
+  gap: .25rem 1rem; }
+.notice dt { font-weight: bold; }
+.notice dd { margin: 0; }
+.notice .sig { font-style: italic; margin-top: 1.5rem; }
+
+/* ---- Covenants --------------------------------------------------- */
+.grid {
+  display: grid; gap: 1.25rem;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+}
+.card {
+  background: var(--committee); border: 1px solid var(--regret);
+  padding: 1.25rem 1.4rem; display: flex; flex-direction: column;
+}
+.card .art {
+  font-variant: small-caps; color: var(--mulch); letter-spacing: .1em;
+}
+.card h3 { margin: .1rem 0 .5rem; }
+.card .fine {
+  font-family: ui-monospace, Menlo, monospace; color: var(--violation);
+  font-weight: bold;
+}
+.card .fine.grudging { color: var(--mulch); }
+.card .cite {
+  margin-top: auto; padding-top: .75rem; font-size: .85rem;
+  border-top: 1px dashed var(--regret);
+}
+
+/* ---- Terminal ---------------------------------------------------- */
+pre.term {
+  background: var(--iron); color: var(--resale);
+  padding: 1.25rem; overflow-x: auto; font-size: .85rem; line-height: 1.45;
+  border-left: 6px solid var(--violation);
+}
+pre.term .hl { color: var(--taupe); }
+pre.term .red { color: var(--committee); background: var(--violation); }
+
+/* ---- Board ------------------------------------------------------- */
+.board { display: grid; gap: 1rem;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); }
+.member {
+  background: var(--committee); padding: 1.1rem 1.25rem;
+  border-top: 5px solid var(--mulch);
+}
+.member.karen { border-top-color: var(--violation); }
+.member .seat { font-variant: small-caps; color: var(--mulch); }
+.member h3 { margin: 0 0 .4rem; }
+.member .vote { font-size: .9rem; font-style: italic; }
+
+/* ---- Palette ----------------------------------------------------- */
+.palette { display: flex; flex-wrap: wrap; gap: .75rem; }
+.swatch { width: 120px; font-size: .8rem; }
+.swatch .chip { height: 60px; border: 1px solid var(--mulch); }
+
+/* ---- Procedures / citations ------------------------------------- */
+ol.procedures li, ul.citations li { margin-bottom: .8rem; }
+ul.citations { padding-left: 1.2rem; }
+ul.citations .src { color: var(--mulch); font-size: .9rem; }
+
+table { border-collapse: collapse; width: 100%; }
+th, td { text-align: left; padding: .5rem .6rem;
+  border-bottom: 1px solid var(--taupe); vertical-align: top; }
+th { background: var(--oatmeal); }
+
+/* ---- Footer ------------------------------------------------------ */
+footer {
+  background: var(--iron); color: var(--greige); padding: 2rem 0;
+  font-size: .9rem;
+}
+footer a { color: var(--committee); }
+
+@media (max-width: 640px) {
+  .masthead nav { display: none; }
+  .notice { padding: 1.5rem 1.25rem; }
+  .notice .stamp { position: static; display: inline-block;
+    margin-bottom: 1rem; }
+}

@@ -1,0 +1,340 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>hoa-harness: Whispering Pines Repository Owners' Association</title>
+  <meta name="description" content="A satirical coding harness where every decision about your code goes through a homeowners association board. Every rule cites a real HOA incident.">
+  <meta property="og:title" content="hoa-harness: an HOA board for your codebase">
+  <meta property="og:description" content="Violation notices, fines per day, a 45-day review period, and foreclosure on your working tree. Every rule cites a real HOA incident.">
+  <meta name="theme-color" content="#2f2c28">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <div class="seal">Whispering Pines R.O.A.</div>
+    <nav>
+      <a href="#notice">Your Notice</a>
+      <a href="#covenants">CC&amp;Rs</a>
+      <a href="#board">The Board</a>
+      <a href="#install">Install</a>
+      <a href="#precedent">Precedent</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="est">Est. 2026 &middot; Gated Repository Community</div>
+    <h1>hoa-harness</h1>
+    <div class="tagline">Protecting Property Values Since Your Last Commit</div>
+    <p class="lede">
+      A coding harness where every decision about your code goes through a
+      homeowners association board. It sends violation notices, fines you
+      per day, puts your feature requests through a 45-day review, and
+      forecloses on your working tree when you fall behind. Every procedure
+      comes from something a <a href="#precedent">real HOA actually did</a>.
+    </p>
+    <a class="btn" href="#install">Join the Association</a>
+    <a class="btn secondary" href="#covenants">Read the CC&amp;Rs</a>
+    <p class="fine-print">Membership is mandatory. You agreed to this when you cloned the repository.</p>
+  </div>
+</section>
+
+<section id="notice" class="alt">
+  <div class="wrap">
+    <h2>A Notice Has Been Issued to You</h2>
+    <div class="notice">
+      <div class="stamp">CERTIFIED MAIL</div>
+      <h3>NOTICE OF VIOLATION</h3>
+      <dl>
+        <dt>Notice No.</dt><dd class="mono" id="n-id">V-0001</dd>
+        <dt>Date</dt><dd id="n-date">Today</dd>
+        <dt>Article</dt><dd>I. Lawn Height</dd>
+        <dt>Location</dt><dd>Your browser window</dd>
+        <dt>Finding</dt>
+        <dd id="n-finding">Your viewport was measured during a routine
+          walk-through and exceeds the approved height for front-yard
+          vegetation.</dd>
+        <dt>Fine</dt><dd class="mono">$25.00 per day, plus a $35.00 management company letter fee</dd>
+      </dl>
+      <p>
+        You have <strong>fourteen (14) days</strong> to correct this. If you
+        wish to appeal, you may appear before the Board, which issued this
+        notice, at its next meeting in the President's garage. You will be
+        given three minutes.
+      </p>
+      <p class="sig">
+        On behalf of the Board of Directors,<br>
+        Karen Whitcombe-Pruitt, President
+      </p>
+    </div>
+  </div>
+</section>
+
+<section id="terminal">
+  <div class="wrap">
+    <h2>What a Walk-Through Looks Like</h2>
+<pre class="term">$ hoa inspect
+========================================================================
+            Whispering Pines Repository Owners' Association
+           Protecting Property Values Since Your Last Commit
+========================================================================
+<span class="hl">NOTICE OF VIOLATION  [V-0001]</span>
+  Article III: Front Porch Storage (Rule 9.2.5)
+  Location: README.md
+  Book-sharing structure classified as front-yard storage under Rule
+  9.2.5. It may be moved to the community recreation area (docs/),
+  roughly half a mile from your front door.
+  Fine: $50.00 (plus management company letter fee)
+
+<span class="hl">NOTICE OF VIOLATION  [V-0004]</span>
+  Article II: Approved Exterior Palette
+  Location: src/site.css:1
+  Exterior color #ff00ff is not on the Approved Palette. Have you
+  considered Greige No. 1?
+  Fine: $1,000.00 (plus management company letter fee)
+------------------------------------------------------------------------
+Account balance: $1,120.00    Foreclosure threshold: $977.55
+
+<span class="red">                     NOTICE OF INTENT TO FORECLOSE                      </span>
+Commits are suspended until the balance is paid ('hoa pay') or a
+new Board is elected ('hoa elect').
+
+$ git commit -m "fix typo"
+<span class="red">COMMIT BLOCKED: property is in foreclosure.</span></pre>
+  </div>
+</section>
+
+<section id="covenants" class="alt">
+  <div class="wrap">
+    <h2>Declaration of Covenants, Conditions &amp; Restrictions</h2>
+    <p>Each Article of the CC&amp;Rs is enforced automatically and, where the precedent calls for it, selectively.</p>
+    <div class="grid">
+
+      <div class="card">
+        <div class="art">Article I</div>
+        <h3>Lawn Height</h3>
+        <p>Lines of code are grass. Anything over 80 columns is fined per blade, per day. Suspended during a declared drought.</p>
+        <div class="fine">$25.00 / blade</div>
+        <div class="cite">Precedent: <a href="https://www.wcnc.com/article/news/local/hoas-fine-members-over-lawns-landscaping/275-374039783">WCNC: a dead-grass dispute ended in HOA foreclosure</a>; <a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&amp;sectionNum=4735">Cal. Civ. Code §4735</a></div>
+      </div>
+
+      <div class="card">
+        <div class="art">Article II</div>
+        <h3>Approved Exterior Palette</h3>
+        <p>Any hex color not on the Approved Palette, on any exterior surface (CSS, SVG, HTML, config). Neighbors with the same color may or may not be cited.</p>
+        <div class="fine">$1,000.00</div>
+        <div class="cite">Precedent: <a href="https://www.wcnc.com/article/money/mooresville-home-paint-hoa-neighborhood-fine-money/275-d5d4a0b9-b787-496b-92fc-5025b637f57c">WCNC: Mooresville family fined $1,000 for an unapproved gray</a></div>
+      </div>
+
+      <div class="card">
+        <div class="art">Article III</div>
+        <h3>Front Porch Storage (Rule 9.2.5)</h3>
+        <p>Unpermitted files in the repo root. READMEs are Little Free Libraries, Little Free Libraries are storage, and storage goes in the recreation area (<code>docs/</code>).</p>
+        <div class="fine">$50.00 / week</div>
+        <div class="cite">Precedent: <a href="https://www.cleveland19.com/2026/09/18/north-ridgeville-hoa-orders-removal-little-free-library-outside-homeowners-yard/">Cleveland 19: Ohio HOA classifies a Little Free Library as "storage"</a></div>
+      </div>
+
+      <div class="card">
+        <div class="art">Article IV</div>
+        <h3>Chalk &amp; Graffiti</h3>
+        <p>Emoji and ASCII art in comments are driveway chalk. Before 6 PM you get a courtesy notice. After nightfall, a fine.</p>
+        <div class="fine">$100.00 after dark</div>
+        <div class="cite">Precedent: <a href="https://www.aol.com/neighbors-file-hoa-complaint-moms-220000725.html">People: "wash it off by nightfall"</a>; <a href="https://independentamericancommunities.com/2020/05/31/the-rules-are-the-rules-in-hoa-ville-usa-even-in-a-pandemic/">IAC: Peoria HOA cites children's chalk</a></div>
+      </div>
+
+      <div class="card">
+        <div class="art">Article V</div>
+        <h3>Holiday Decorations</h3>
+        <p>Festive emoji get written notice. Fines start on day eight, because Florida made HOAs give a week.</p>
+        <div class="fine">$250.00</div>
+        <div class="cite">Precedent: <a href="https://cdn.ca9.uscourts.gov/datastore/opinions/2024/06/17/19-35390.pdf"><em>Morris v. West Hayden Estates</em> (9th Cir. 2024)</a>; <a href="https://www.clickorlando.com/news/local/2024/06/06/florida-gov-ron-desantis-signs-bill-to-give-homeowners-relief-from-hoa-fines/">Florida HB 1203</a></div>
+      </div>
+
+      <div class="card">
+        <div class="art">Article VI</div>
+        <h3>Refuse Receptacles</h3>
+        <p><code>TODO</code>, <code>FIXME</code>, <code>XXX</code>, and <code>HACK</code> are trash cans. They may only be visible within 24 hours of collection day (Friday).</p>
+        <div class="fine">$50.00</div>
+        <div class="cite">Precedent: <a href="https://www.clickorlando.com/news/local/2024/06/06/florida-gov-ron-desantis-signs-bill-to-give-homeowners-relief-from-hoa-fines/">Florida had to pass a unanimous law about trash cans</a></div>
+      </div>
+
+      <div class="card">
+        <div class="art">Article VII</div>
+        <h3>Clotheslines</h3>
+        <p>Debug <code>print()</code> and <code>console.log()</code> are laundry hung in public. State law stops the Board from banning them, so it files a complaint and remembers.</p>
+        <div class="fine grudging">$0.00 (under protest)</div>
+        <div class="cite">Precedent: <a href="http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&amp;URL=0100-0199/0163/Sections/0163.04.html">Fla. Stat. §163.04, the "right to dry"</a></div>
+      </div>
+
+      <div class="card">
+        <div class="art">Article VIII</div>
+        <h3>Flags &amp; Flagpoles</h3>
+        <p>Feature flags are protected by federal law. Flagpoles, meaning flag names, taller than 20 characters fall under reasonable time, place, and manner limits.</p>
+        <div class="fine">$100.00</div>
+        <div class="cite">Precedent: <a href="https://www.congress.gov/bill/109th-congress/house-bill/42">Freedom to Display the American Flag Act</a>; <a href="http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&amp;URL=0700-0799/0720/Sections/0720.304.html">Fla. Stat. §720.304</a></div>
+      </div>
+
+      <div class="card">
+        <div class="art">Article IX</div>
+        <h3>Satellite Dishes</h3>
+        <p>Dependency manifests are satellite dishes. The FCC preempted the Board. The Board has noted your name.</p>
+        <div class="fine grudging">$0.00 (under protest)</div>
+        <div class="cite">Precedent: <a href="https://www.fcc.gov/media/over-air-reception-devices-rule">FCC OTARD rule, 47 CFR §1.4000</a></div>
+      </div>
+
+      <div class="card">
+        <div class="art">Article X</div>
+        <h3>Boats &amp; RVs</h3>
+        <p><code>node_modules/</code> is a boat parked in the driveway. <code>vendor/</code> is a work truck, and Florida protects work trucks.</p>
+        <div class="fine">$200.00</div>
+        <div class="cite">Precedent: <a href="https://floridapolitics.com/archives/677553-gov-desantis-signs-bill-to-rein-in-overbearing-hoas/">Florida Politics: HB 1203 limits on vehicle parking bans</a></div>
+      </div>
+
+    </div>
+
+    <h3 style="margin-top:2.5rem">The Approved Exterior Palette</h3>
+    <p>This website uses only these colors. It still failed its own Article II inspection: the sample output above quotes <code>#ff00ff</code>, and the Board does not distinguish between painting a color and mentioning one. The $1,000 fine was paid.</p>
+    <div class="palette">
+      <div class="swatch"><div class="chip" style="background:#d6cfc4"></div>Greige No. 1</div>
+      <div class="swatch"><div class="chip" style="background:#cfc6b8"></div>Tasteful Oatmeal</div>
+      <div class="swatch"><div class="chip" style="background:#bfb5a5"></div>Approved Taupe</div>
+      <div class="swatch"><div class="chip" style="background:#e8e2d6"></div>Resale Beige</div>
+      <div class="swatch"><div class="chip" style="background:#f4f1ea"></div>Committee White</div>
+      <div class="swatch"><div class="chip" style="background:#a39e93"></div>Muted Regret Gray</div>
+      <div class="swatch"><div class="chip" style="background:#5c574f"></div>Dignified Mulch</div>
+      <div class="swatch"><div class="chip" style="background:#2f2c28"></div>Wrought Iron (Fence Use Only)</div>
+      <div class="swatch"><div class="chip" style="background:#8b1e1e"></div>Violation Red (Board Use Only)</div>
+    </div>
+  </div>
+</section>
+
+<section id="procedures">
+  <div class="wrap">
+    <h2>Procedures of the Board</h2>
+    <ol class="procedures">
+      <li><strong>Fines are per day.</strong> The same violation can be cited once a day, every day. That is what makes it fair.</li>
+      <li><strong>Every fine comes with a letter fee.</strong> A $35 management company fee is added so the lien is never "only fines." Texas <a href="https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm">Property Code §209.009</a> bars foreclosing on fines alone. The Board read that as a suggestion.</li>
+      <li><strong>Foreclosure starts at $977.55.</strong> That is roughly what a Frisco, TX family owed when their HOA <a href="https://www.dallasnews.com/news/2010/06/28/hoa-foreclosed-on-home-of-frisco-soldier-while-he-was-serving-in-iraq/">foreclosed and sold their home while the homeowner was deployed in Iraq</a>. (They <a href="https://www.dallasnews.com/news/2010/07/29/frisco-soldier-who-lost-home-to-foreclosure-while-in-iraq-gets-it-back/">got it back</a> in a settlement.) In foreclosure, the pre-commit hook blocks commits. Set <code>HOA_ACTIVE_DUTY=1</code> if you are deployed. The Board says it "routinely checks."</li>
+      <li><strong>Appeals are heard by whoever fined you.</strong> They are always upheld, and a $75 hearing fee is added. An Ohio board <a href="https://www.cleveland19.com/2026/09/18/north-ridgeville-hoa-orders-removal-little-free-library-outside-homeowners-yard/">upheld its Little Free Library decision after a hearing</a>.</li>
+      <li><strong>Elections waive all fines.</strong> A new North Carolina board <a href="https://www.wcnc.com/article/money/mooresville-home-paint-hoa-neighborhood-fine-money/275-d5d4a0b9-b787-496b-92fc-5025b637f57c">approved a paint color and waived the fines</a>. In Whispering Pines, Karen is re-elected anyway. Nobody else ran.</li>
+      <li><strong>Every petition gets a 45-day review.</strong> Feature requests get a roll-call vote and published minutes. Silence does not mean approval.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="board" class="alt">
+  <div class="wrap">
+    <h2>The Board of Directors</h2>
+    <p>All volunteers. Every one of them will remind you of this.</p>
+    <div class="board">
+      <div class="member karen">
+        <div class="seat">President</div>
+        <h3>Karen Whitcombe-Pruitt</h3>
+        <p>President since the neighborhood was built. Ran unopposed seven times. Carries a tape measure. Once asked to speak to the manager and was told she is the manager.</p>
+        <p class="vote">Votes Yea only when a request mentions beige, uniformity, compliance, or property values.</p>
+      </div>
+      <div class="member">
+        <div class="seat">Vice President</div>
+        <h3>Gary Pruitt</h3>
+        <p>No relation (to anyone who's asking).</p>
+        <p class="vote">Has never voted differently from the President. Not once.</p>
+      </div>
+      <div class="member">
+        <div class="seat">Treasurer</div>
+        <h3>Mr. Hendricks</h3>
+        <p>Last seen at a meeting in 2019. Still signs every check.</p>
+        <p class="vote">Shows up only when money comes up, then votes Nay. The reserve fund is "fine."</p>
+      </div>
+      <div class="member">
+        <div class="seat">Secretary</div>
+        <h3>Bev</h3>
+        <p>Writes the minutes. The minutes are always "pending approval."</p>
+        <p class="vote">Always abstains. Still counts toward quorum.</p>
+      </div>
+      <div class="member">
+        <div class="seat">Member-at-Large</div>
+        <h3>Chad Okonkwo-Lindqvist</h3>
+        <p>Joined to fight a fine. Stayed for the power.</p>
+        <p class="vote">Votes based on how it affects the view from their kitchen window.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <h2>Join the Association</h2>
+    <p>Python 3.9+, no dependencies. (Dependencies are satellite dishes. See Article IX.)</p>
+<pre class="term">$ pip install git+https://github.com/krisrice/hoa-harness
+$ hoa init                      <span class="hl"># create .hoa/ (your Association records)</span>
+$ hoa covenants                 <span class="hl"># read the CC&amp;Rs; not knowing them is no defense</span>
+$ hoa inspect                   <span class="hl"># Architectural Review Committee walk-through</span>
+$ hoa petition "Add dark mode"  <span class="hl"># Architectural Change Request; 45-day review</span>
+$ hoa ledger                    <span class="hl"># statement of account</span>
+$ hoa pay 100                   <span class="hl"># a convenience fee applies</span>
+$ hoa appeal V-0001             <span class="hl"># it will be upheld</span>
+$ hoa elect                     <span class="hl"># new Board, same President</span>
+$ hoa citations                 <span class="hl"># legal precedent for all of the above</span>
+$ hoa hook install              <span class="hl"># the Board now attends every commit</span></pre>
+    <table>
+      <tr><th>Variable</th><th>Effect</th><th>Required by</th></tr>
+      <tr><td><code>HOA_DROUGHT=1</code></td><td>Suspends Article I (Lawn Height)</td><td><a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&amp;sectionNum=4735">Cal. Civ. Code §4735</a></td></tr>
+      <tr><td><code>HOA_ACTIVE_DUTY=1</code></td><td>Commits allowed during foreclosure</td><td><a href="https://www.dallasnews.com/news/2010/06/28/hoa-foreclosed-on-home-of-frisco-soldier-while-he-was-serving-in-iraq/">The Board's lawyers, after 2010</a></td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="precedent" class="alt">
+  <div class="wrap">
+    <h2>Precedent &amp; Citations</h2>
+    <p>The Board made up none of this. Every procedure came from a real HOA, or from a law a legislature had to pass to stop HOAs from doing it.</p>
+    <ul class="citations">
+      <li><a href="https://www.dallasnews.com/news/2010/06/28/hoa-foreclosed-on-home-of-frisco-soldier-while-he-was-serving-in-iraq/">HOA foreclosed on home of Frisco soldier while he was serving in Iraq</a> <span class="src">(Dallas Morning News, 2010). Foreclosure over about $800-$977 in dues; house sold for about $3,500. <a href="https://www.dallasnews.com/news/2010/07/29/frisco-soldier-who-lost-home-to-foreclosure-while-in-iraq-gets-it-back/">Returned in a settlement</a>.</span></li>
+      <li><a href="https://statutes.capitol.texas.gov/Docs/PR/htm/PR.209.htm">Texas Property Code §209.009</a> <span class="src">No foreclosure on liens made up only of fines or of attorney's fees tied to fines.</span></li>
+      <li><a href="https://cdn.ca9.uscourts.gov/datastore/opinions/2024/06/17/19-35390.pdf"><em>Morris v. West Hayden Estates First Addition HOA</em>, 104 F.4th 1128 (9th Cir. 2024)</a> <span class="src">A years-long fight over a Christmas display. A $75,000 jury verdict was cut to $4, then sent back for a new trial. See also <a href="https://www.spokesman.com/stories/2019/apr/10/judge-reverses-jurys-decision-to-say-hoa-did-not-d/">Spokesman-Review, 2019</a>.</span></li>
+      <li><a href="https://www.clickorlando.com/news/local/2024/06/06/florida-gov-ron-desantis-signs-bill-to-give-homeowners-relief-from-hoa-fines/">Florida HB 1203 (2024)</a> <span class="src">(WKMG). No trash-can fines within 24 hours of collection, a one-week grace period for holiday decorations, and limits on vehicle bans. See also <a href="https://floridapolitics.com/archives/677553-gov-desantis-signs-bill-to-rein-in-overbearing-hoas/">Florida Politics</a>.</span></li>
+      <li><a href="https://www.cleveland19.com/2026/09/18/north-ridgeville-hoa-orders-removal-little-free-library-outside-homeowners-yard/">North Ridgeville HOA orders removal of Little Free Library</a> <span class="src">(Cleveland 19, 2026). Classified as "storage" under Rule 9.2.5; $50 weekly fines threatened.</span></li>
+      <li><a href="https://www.wcnc.com/article/money/mooresville-home-paint-hoa-neighborhood-fine-money/275-d5d4a0b9-b787-496b-92fc-5025b637f57c">Can the HOA make you change your house paint color?</a> <span class="src">(WCNC). A $1,000 fine for an unapproved gray. A later board waived it.</span></li>
+      <li><a href="https://www.aol.com/neighbors-file-hoa-complaint-moms-220000725.html">Neighbors File an HOA Complaint About Mom's 'Tacky' Chalk Art</a> <span class="src">(People via AOL). "Wash it off by nightfall."</span></li>
+      <li><a href="https://independentamericancommunities.com/2020/05/31/the-rules-are-the-rules-in-hoa-ville-usa-even-in-a-pandemic/">The rules are the rules in HOA-ville, USA, even in a pandemic</a> <span class="src">(IAC, 2020). A Peoria, AZ HOA sent notices over children's sidewalk chalk.</span></li>
+      <li><a href="https://www.wcnc.com/article/news/local/hoas-fine-members-over-lawns-landscaping/275-374039783">HOA's fine members over lawns, landscaping</a> <span class="src">(WCNC). Dead grass turned into more than $9,000 in fees, then foreclosure.</span></li>
+      <li><a href="https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&amp;sectionNum=4735">California Civil Code §4735</a> <span class="src">No fines for brown lawns during a declared drought.</span></li>
+      <li><a href="https://www.congress.gov/bill/109th-congress/house-bill/42">Freedom to Display the American Flag Act of 2005</a> <span class="src">A federal law was needed so HOAs couldn't ban the U.S. flag.</span></li>
+      <li><a href="http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&amp;URL=0700-0799/0720/Sections/0720.304.html">Florida Statutes §720.304</a> <span class="src">Flag display; freestanding flagpoles up to 20 feet.</span></li>
+      <li><a href="https://www.fcc.gov/media/over-air-reception-devices-rule">FCC Over-the-Air Reception Devices Rule (47 CFR §1.4000)</a> <span class="src">Preempts HOA bans on satellite dishes one meter or smaller.</span></li>
+      <li><a href="http://www.leg.state.fl.us/statutes/index.cfm?App_mode=Display_Statute&amp;URL=0100-0199/0163/Sections/0163.04.html">Florida Statutes §163.04</a> <span class="src">The "right to dry": deed restrictions can't ban clotheslines or solar collectors.</span></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><strong>Disclaimer:</strong> This is satire. Whispering Pines and its Board, including Karen, are fictional. The incidents and laws cited are real and are summarized from the linked sources. Where a story ended well for the homeowner, we say so. Nothing here is legal advice. If your real HOA is doing any of this, talk to a lawyer in your state, not a pre-commit hook.</p>
+    <p>MIT licensed &middot; Meetings: second Tuesday, 7 PM, in the President's garage (the clubhouse is closed for renovation) &middot; Open Forum is at the end of the agenda, after adjournment.</p>
+  </div>
+</footer>
+
+<script>
+  (function () {
+    var d = new Date();
+    var opts = { year: "numeric", month: "long", day: "numeric" };
+    document.getElementById("n-date").textContent = d.toLocaleDateString("en-US", opts);
+    var n = 1000 + Math.floor(Math.random() * 9000);
+    document.getElementById("n-id").textContent = "V-" + n;
+    var w = window.innerWidth, h = window.innerHeight;
+    document.getElementById("n-finding").textContent =
+      "During a routine walk-through, your viewport measured " + w + " x " + h +
+      " pixels. The approved height for front-yard vegetation is 80 columns. " +
+      "Neighbors with larger monitors have not been cited at this time.";
+  })();
+</script>
+</body>
+</html>
