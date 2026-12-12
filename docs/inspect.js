@@ -65,9 +65,37 @@
     "VIII": { title: "Flags & Flagpoles", fine: 100 },
     "IX": { title: "Satellite Dishes", fine: 0, grudging: true },
     "X": { title: "Boats & RVs", fine: 200 },
-    "XI": { title: "Street Parking", fine: 75 }
+    "XI": { title: "Street Parking", fine: 75 },
+    "XII": { title: "Playhouses & Sheds", fine: 25 },
+    "XIII": { title: "Pet Weight Limit", fine: 100 },
+    "XIV": { title: "Yard Signs", fine: 25 },
+    "XV": { title: "Storm Shutters", fine: 50 },
+    "XVI": { title: "Matching Windows", fine: 100 },
+    "XVII": { title: "Garage Doors", fine: 200 }
   };
-  var ORDER = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI"];
+  var ORDER = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI",
+               "XII", "XIII", "XIV", "XV", "XVI", "XVII"];
+  var SHEDS = ["playground", "sandbox", "scratch", "experiments", "experimental",
+    "tmp", "temp", "junk", "old", "backup", "backups", "attic", "wip"];
+  var BADGE_RE = /!\[[^\]]*\]\([^)]*(shields\.io|badgen|badge|travis-ci|codecov|coveralls|circleci)[^)]*\)/gi;
+  var EXCEPT_RE = /^\s*except\b[^:]*:\s*(pass)?\s*$/;
+  var EMPTY_CATCH_RE = /\bcatch\s*(\([^)]*\))?\s*\{\s*\}/;
+
+  // US general election: Tuesday after the first Monday in November.
+  function electionDay(year) {
+    var d = new Date(year, 10, 2);
+    while (d.getDay() !== 2) d.setDate(d.getDate() + 1);
+    return d;
+  }
+  // Texas: political signs allowed from 90 days before to 10 days after.
+  function signSeason(now) {
+    var day = 86400000;
+    var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+    return [now.getFullYear() - 1, now.getFullYear()].some(function (y) {
+      var e = electionDay(y).getTime();
+      return today.getTime() >= e - 90 * day && today.getTime() <= e + 10 * day;
+    });
+  }
 
   function ext(path) {
     var name = path.split("/").pop();
@@ -161,13 +189,50 @@
             " ft tall. Flags are protected; poles over 20 ft are not.", line));
         }
       }
+      if (isCode) {
+        var shut = false, em = EXCEPT_RE.exec(line);
+        if (em) {
+          if (em[1]) shut = true;
+          else {
+            for (var j = idx + 1; j < lines.length; j++) {
+              if (lines[j].trim()) { shut = lines[j].trim() === "pass"; break; }
+            }
+          }
+        } else if (EMPTY_CATCH_RE.test(line)) shut = true;
+        if (shut) {
+          out.push(v("XV", path, n, "Storm shutters (an empty exception handler) " +
+            "left closed long after the storm. Neighbors cannot tell if anyone lives here.", line));
+        }
+      }
+      var name = path.split("/").pop().toLowerCase();
+      if (name.indexOf("readme") === 0 && !signSeason(now)) {
+        var signs = (line.match(BADGE_RE) || []).length;
+        if (signs) {
+          out.push(v("XIV", path, n, signs + " yard sign(s) (README badges) on display " +
+            "outside election season. Signs are allowed from 90 days before an election " +
+            "to 10 days after.", line, 25 * signs));
+        }
+      }
     });
+    var lbs = Math.floor(lines.length / 100);
+    if (isCode && lbs > 15) {
+      out.push(v("XIII", path, 0, "Pet weighs " + lbs + " lbs (" +
+        lines.length.toLocaleString("en-US") + " lines at 100 lines per pound). The limit " +
+        "is 15 lbs. The pet must be rehomed (split into smaller modules)."));
+    }
+    var crlf = (text.match(/\r\n/g) || []).length;
+    if (crlf) {
+      out.push(v("XVI", path, 0, crlf.toLocaleString("en-US") + " Windows-style line " +
+        "endings. Your windows do not match the neighbors' (\\n). Replace them so they match."));
+    }
     return out;
   }
 
-  function inspectTree(paths) {
+  function inspectTree(paths, now) {
     var out = [];
-    var boat = false;
+    var boat = false, truck = false, sheds = {}, doors = {};
+    var businessHours = now && now.getDay() >= 1 && now.getDay() <= 5 &&
+      now.getHours() >= 9 && now.getHours() < 17;
     paths.forEach(function (p) {
       var parts = p.split("/");
       var name = parts[parts.length - 1];
@@ -187,6 +252,30 @@
         boat = true;
         out.push(v("X", "node_modules/", 0, "Recreational vessel (node_modules) " +
           "parked in the driveway and committed to the repo. The neighbors can see it from space."));
+      }
+      if (!truck && parts.indexOf("vendor") !== -1) {
+        truck = true;
+        out.push(v("X", "vendor/", 0, "Work truck (vendor/) parked in the driveway " +
+          "overnight. Florida HB 1203 protects work trucks. Like one Sarasota HOA, the " +
+          "Board's lawyer says the new law doesn't apply to our 1976 covenants."));
+      }
+      for (var i = 0; i < parts.length - 1; i++) {
+        if (SHEDS.indexOf(parts[i].toLowerCase()) !== -1) {
+          var shed = parts.slice(0, i + 1).join("/") + "/";
+          if (!sheds[shed]) {
+            sheds[shed] = 1;
+            out.push(v("XII", shed, 0, "Children's playhouse (" + shed + ") in the " +
+              "back yard. It looks like a shed, and sheds are prohibited."));
+          }
+          break;
+        }
+      }
+      if (businessHours && parts.length > 1 && parts[0].charAt(0) === "." &&
+          parts[0] !== ".git" && !doors[parts[0]]) {
+        doors[parts[0]] = 1;
+        out.push(v("XVII", parts[0] + "/", 0, "Garage door (" + parts[0] + "/, a " +
+          "hidden directory) closed during business hours. Garage doors must stay open " +
+          "from 9 to 5 so the Board can confirm nobody is living in there."));
       }
     });
     return out;
@@ -274,7 +363,10 @@
       var da = a.path.split("/").length, db = b.path.split("/").length;
       return da - db || (a.path < b.path ? -1 : 1);
     });
-    return { sample: cands.slice(0, SAMPLE), eligible: cands.length };
+    // The Board always reads the yard signs on the front lawn.
+    var readme = cands.filter(function (b) { return /^readme/i.test(b.path); });
+    var rest = cands.filter(function (b) { return readme.indexOf(b) === -1; });
+    return { sample: readme.slice(0, 1).concat(rest).slice(0, SAMPLE), eligible: cands.length };
   }
 
   /* ------------------------------------------------------------------
@@ -370,7 +462,7 @@
       var inspected = files.filter(Boolean);
       log("Bev is taking minutes...");
       var all = inspectTree(tree.tree.filter(function (x) { return x.type === "blob"; })
-        .map(function (x) { return x.path; }));
+        .map(function (x) { return x.path; }), now);
       inspected.forEach(function (f) { all = all.concat(inspectText(f.path, f.text, now)); });
       all = all.concat(inspectPulls(pulls, now));
       log("Walk-through complete. Statement prepared.");
@@ -401,7 +493,7 @@
     });
 
     // Extrapolate per-file fines to files the Board didn't open.
-    var fileFines = all.filter(function (x) { return ["I", "II", "IV", "VI", "VIII"].indexOf(x.article) !== -1 && x.fine > 0; })
+    var fileFines = all.filter(function (x) { return ["I", "II", "IV", "VI", "VIII", "XIII", "XV", "XVI"].indexOf(x.article) !== -1 && x.fine > 0; })
       .reduce(function (s, x) { return s + x.fine + LETTER_FEE; }, 0);
     var est = total;
     if (inspectedCount > 0 && picked.eligible > inspectedCount) {
@@ -502,5 +594,6 @@
 
   // Exposed for testing.
   window.WPROA_INSPECT = { parseRepo: parseRepo, inspectText: inspectText,
+                           signSeason: signSeason, electionDay: electionDay,
                            inspectTree: inspectTree, inspectPulls: inspectPulls };
 })();

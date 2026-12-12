@@ -70,6 +70,9 @@ class Context:
     # Uncommitted path -> minutes it has been "parked on the street".
     street_parked: dict[str, int] = field(default_factory=dict)
     max_street_minutes: int = 30
+    max_pet_weight_lbs: int = 15
+    # Raw text of the file under inspection (some rules check line endings).
+    current_text: str = ""
 
 
 @dataclass
@@ -297,9 +300,145 @@ def _boat(path, lines, ctx, rule):
         yield rule.violation(
             path, 0,
             "Recreational vessel (node_modules) parked in the driveway. "
-            "Work trucks (vendor/) are protected by Florida HB 1203. "
-            "Boats are not.",
+            "Boats are not protected by anyone.",
             fp=f"{rule.article}|node_modules",
+        )
+    if "vendor" in parts:
+        yield rule.violation(
+            path, 0,
+            "Work truck (vendor/) parked in the driveway overnight. Florida "
+            "HB 1203 protects work trucks. Like one Sarasota HOA, the "
+            "Board's lawyer says the new law doesn't apply to our 1976 "
+            "covenants.",
+            fp=f"{rule.article}|vendor",
+        )
+
+
+SHED_NAMES = {"playground", "sandbox", "scratch", "experiments",
+              "experimental", "tmp", "temp", "junk", "old", "backup",
+              "backups", "attic", "wip"}
+
+
+def _playhouse(path, lines, ctx, rule):
+    parts = PurePath(path).parts[:-1]
+    for i, d in enumerate(parts):
+        if d.lower() in SHED_NAMES:
+            shed = "/".join(parts[: i + 1]) + "/"
+            yield rule.violation(
+                shed, 0,
+                f"Children's playhouse ({shed}) in the back yard. It looks "
+                f"like a shed, and sheds are prohibited.",
+                fp=f"{rule.article}|{shed}",
+            )
+            return
+
+
+def _pet_weight(path, lines, ctx, rule):
+    if _ext(path) not in CODE_EXTS:
+        return
+    lbs = len(lines) // 100
+    if lbs > ctx.max_pet_weight_lbs:
+        yield rule.violation(
+            path, 0,
+            f"Pet weighs {lbs} lbs ({len(lines):,} lines at 100 lines per "
+            f"pound). The limit is {ctx.max_pet_weight_lbs} lbs. The pet "
+            f"must be rehomed (split into smaller modules).",
+        )
+
+
+BADGE_RE = re.compile(
+    r"!\[[^\]]*\]\([^)]*(shields\.io|badgen|badge|travis-ci|codecov|"
+    r"coveralls|circleci)[^)]*\)", re.I)
+
+
+def election_day(year: int):
+    """US general election: the Tuesday after the first Monday in
+    November. The Board observes it every year, to be safe."""
+    from datetime import date, timedelta
+    d = date(year, 11, 2)
+    while d.weekday() != 1:
+        d += timedelta(days=1)
+    return d
+
+
+def sign_season(today) -> bool:
+    """Texas lets owners display political signs from 90 days before an
+    election through 10 days after it."""
+    from datetime import timedelta
+    for y in (today.year - 1, today.year):
+        e = election_day(y)
+        if e - timedelta(days=90) <= today <= e + timedelta(days=10):
+            return True
+    return False
+
+
+def _yard_signs(path, lines, ctx, rule):
+    if not PurePath(path).name.lower().startswith("readme"):
+        return
+    if sign_season(ctx.now.date()):
+        return
+    for i, line in enumerate(lines, 1):
+        n = len(BADGE_RE.findall(line))
+        if n:
+            yield rule.violation(
+                path, i,
+                f"{n} yard sign(s) (README badges) on display outside "
+                f"election season. Signs are allowed from 90 days before "
+                f"an election to 10 days after.",
+                fine=rule.fine * n,
+            )
+
+
+EXCEPT_RE = re.compile(r"^\s*except\b[^:]*:\s*(pass)?\s*$")
+EMPTY_CATCH_RE = re.compile(r"\bcatch\s*(\([^)]*\))?\s*\{\s*\}")
+
+
+def _shutters(path, lines, ctx, rule):
+    if _ext(path) not in CODE_EXTS:
+        return
+    for i, line in enumerate(lines, 1):
+        hit = False
+        m = EXCEPT_RE.match(line)
+        if m:
+            if m.group(1):
+                hit = True
+            else:
+                nxt = next((x.strip() for x in lines[i:] if x.strip()), "")
+                hit = nxt == "pass"
+        elif EMPTY_CATCH_RE.search(line):
+            hit = True
+        if hit:
+            yield rule.violation(
+                path, i,
+                "Storm shutters (an empty exception handler) left closed "
+                "long after the storm. Neighbors cannot tell if anyone "
+                "lives here.",
+            )
+
+
+def _windows(path, lines, ctx, rule):
+    n = ctx.current_text.count("\r\n")
+    if n:
+        yield rule.violation(
+            path, 0,
+            f"{n:,} Windows-style line endings. Your windows do not match "
+            f"the neighbors' (\\n). Replace them so they match.",
+        )
+
+
+def _garage_doors(path, lines, ctx, rule):
+    now = ctx.now
+    if now.weekday() >= 5 or not 9 <= now.hour < 17:
+        return
+    parts = PurePath(path).parts
+    if len(parts) > 1 and parts[0].startswith(".") and parts[0] != ".git":
+        door = parts[0] + "/"
+        yield rule.violation(
+            door, 0,
+            f"Garage door ({door}, a hidden directory) closed during "
+            f"business hours. Garage doors must stay open from 9 to 5 so "
+            f"the Board can confirm nobody is living in there.",
+            fp=f"{rule.article}|{door}",
         )
 
 
@@ -395,7 +534,8 @@ COVENANTS: list[Covenant] = [
         _laundry, grudging=True,
     ),
     Covenant(
-        "VIII", "Flags & Flagpoles", 100.00, ["flag_act", "fl_720_304"],
+        "VIII", "Flags & Flagpoles", 100.00, ["flag_act", "fl_720_304",
+                                              "barfoot"],
         "Feature flags are protected. Flagpoles (flag names) taller than "
         "20 characters are a reasonable time, place, and manner "
         "restriction.",
@@ -408,8 +548,12 @@ COVENANTS: list[Covenant] = [
         _dish, grudging=True,
     ),
     Covenant(
-        "X", "Boats & Recreational Vehicles", 200.00, ["fl_hb1203"],
-        "node_modules is a boat. No boats in the driveway.",
+        "X", "Boats & Recreational Vehicles", 200.00, ["fl_hb1203",
+                                                       "meadows_trucks"],
+        "node_modules is a boat. vendor/ is a work truck. Florida law "
+        "protects work trucks; the Board, like one Sarasota HOA, has "
+        "decided the law doesn't apply to it. Neither may park in the "
+        "driveway.",
         _boat,
     ),
     Covenant(
@@ -419,6 +563,45 @@ COVENANTS: list[Covenant] = [
         "belong in the garage (committed). The driveway (staging area) "
         "is tolerated, for now.",
         _street_parking,
+    ),
+    Covenant(
+        "XII", "Playhouses & Sheds", 25.00, ["playhouse_rockhill",
+                                             "playset_hud"],
+        "Directories named playground, sandbox, scratch, experiments, tmp, "
+        "old, backup, wip and so on are children's playhouses. They look "
+        "like sheds. Sheds are prohibited. $25 per day.",
+        _playhouse,
+    ),
+    Covenant(
+        "XIII", "Pet Weight Limit", 100.00, ["san_vicente_dog"],
+        "Source files are pets, weighed at 100 lines per pound. No pet may "
+        "weigh more than 15 lbs (1,500 lines).",
+        _pet_weight,
+    ),
+    Covenant(
+        "XIV", "Yard Signs", 25.00, ["tx_political_signs"],
+        "README badges are yard signs. They may be displayed only from 90 "
+        "days before an election to 10 days after. $25 per sign.",
+        _yard_signs,
+    ),
+    Covenant(
+        "XV", "Storm Shutters", 50.00, ["shutters_san_marino"],
+        "Empty exception handlers (bare 'except: pass', empty catch "
+        "blocks) are storm shutters left closed after the storm.",
+        _shutters,
+    ),
+    Covenant(
+        "XVI", "Matching Windows", 100.00, ["windows_charlotte"],
+        "Files with Windows (CRLF) line endings have windows that don't "
+        "match the neighbors'. $100 per day.",
+        _windows,
+    ),
+    Covenant(
+        "XVII", "Garage Doors", 200.00, ["garage_auburn"],
+        "Hidden root directories (.github/, .vscode/, ...) are garage "
+        "doors. During business hours (Mon-Fri, 9-5) they must stay "
+        "open. They are hidden, so they are closed.",
+        _garage_doors,
     ),
 ]
 
@@ -432,6 +615,7 @@ def by_article(article: str) -> Covenant:
 
 def inspect_file(rel_path: str, text: str, ctx: Context) -> list[Violation]:
     lines = text.splitlines()
+    ctx.current_text = text
     out: list[Violation] = []
     for rule in COVENANTS:
         out.extend(rule.check(rel_path, lines, ctx, rule))
@@ -469,7 +653,8 @@ def read_text(full_path: str) -> str | None:
             return ""
         if os.path.getsize(full_path) > 1_000_000:
             return None
-        with open(full_path, encoding="utf-8") as fh:
+        # newline="" keeps CRLF intact for Article XVI.
+        with open(full_path, encoding="utf-8", newline="") as fh:
             return fh.read()
     except (UnicodeDecodeError, OSError):
         return None

@@ -190,6 +190,121 @@ _ALL = [
         "enough.)",
     ),
     Citation(
+        key="barfoot",
+        title="War hero wins battle over flagpole",
+        source="The Washington Post",
+        date="2009-12-10",
+        url="https://www.washingtonpost.com/archive/local/2009/12/10/"
+        "war-hero-wins-battle-over-flagpole/"
+        "ee975794-d5d4-46a3-951c-4542cc496940/",
+        summary="A Henrico County, VA HOA told Col. Van T. Barfoot, a "
+        "90-year-old Medal of Honor recipient, to take down his 21-foot "
+        "flagpole or face legal action. It objected to the pole, not the "
+        "flag. After a public outcry and Sen. Mark Warner's involvement, "
+        "the HOA backed down in December 2009.",
+    ),
+    Citation(
+        key="meadows_trucks",
+        title="Florida HOA Insists New Law Meant To Stop Its Truck Ban "
+        "Doesn't Apply Because Reasons",
+        source="Jalopnik",
+        url="https://www.jalopnik.com/florida-hoa-insists-new-law-meant-"
+        "to-stop-its-truck-ban-1851596763/",
+        summary="After Florida's HB 1203 barred HOAs from banning pickup "
+        "trucks in driveways, a Sarasota HOA kept enforcing its 1976 "
+        "overnight pickup ban, arguing the new law didn't apply to its "
+        "governing documents.",
+    ),
+    Citation(
+        key="playhouse_rockhill",
+        title="Rockhill HOA orders homeowners to remove child's playhouse "
+        "from backyard",
+        source="Independent American Communities",
+        date="2017-09-17",
+        url="https://independentamericancommunities.com/2017/09/17/"
+        "rockhill-hoa-orders-homeowners-to-remove-childs-playhouse-from-"
+        "backyard/",
+        summary="A Blue Springs, MO HOA ordered a family to remove their "
+        "daughter's pink backyard playhouse because it looked like a "
+        "shed, and sheds are prohibited by the covenants.",
+    ),
+    Citation(
+        key="playset_hud",
+        title="HUD files Fair Housing claim against GA HOA over children's "
+        "backyard play set",
+        source="Independent American Communities",
+        date="2016-11-14",
+        url="https://independentamericancommunities.com/2016/11/14/"
+        "hud-files-fair-housing-claim-against-ga-hoa-over-childrens-"
+        "backyard-play-set/",
+        summary="A Georgia HOA ordered a family to remove a slide attached "
+        "to their deck within 12 days or face $25-per-day fines. HUD "
+        "filed a Fair Housing claim, the board later rescinded the ban, "
+        "and the case settled.",
+    ),
+    Citation(
+        key="san_vicente_dog",
+        title="Yes, California Condominium And Homeowner Associations Can "
+        "Have A Dog Removed",
+        source="HOA Law Blog (SwedelsonGottlieb)",
+        date="2012-02-07",
+        url="https://www.hoalawblog.com/yes_california_condominium_and_1/",
+        summary="In San Vicente Villas HOA v. Cohen (Cal. Ct. App. 2003, "
+        "unpublished), the court agreed a roughly 55-pound dog could not "
+        "stay under the association's 15-pound limit. The owner was "
+        "ordered to pay $55,000 in attorney fees.",
+    ),
+    Citation(
+        key="tx_political_signs",
+        title="Texas H.B. 873 (2005), Regulation of Display of Political "
+        "Signs (now Election Code §259.002)",
+        source="Texas Legislature",
+        date="2005",
+        url="https://www.legis.state.tx.us/tlodocs/79R/billtext/html/"
+        "HB00873F.HTM",
+        summary="Texas had to pass a law so HOAs couldn't ban political "
+        "yard signs from the 90th day before an election through the "
+        "10th day after. Outside that window, associations may still ban "
+        "them.",
+    ),
+    Citation(
+        key="shutters_san_marino",
+        title="Shutters on idle homes stir feud",
+        source="The Palm Beach Post (via CCFJ)",
+        date="2008",
+        url="http://www.ccfj.net/HOAFLshutterfeud.html",
+        summary="The Isle of San Marino HOA in St. Lucie West, FL cited "
+        "three couples for leaving hurricane shutters closed and warned "
+        "of $50 daily fines up to $1,000.",
+    ),
+    Citation(
+        key="windows_charlotte",
+        title="HOA fines homeowner $12K because windows didn't match her "
+        "neighbors",
+        source="WSOC-TV",
+        date="2023-10-13",
+        url="https://www.wsoctv.com/news/local/homeowner-facing-more-than-"
+        "12000-fines-lien-sues-hoa-has-been-winning/"
+        "YPU2JSGJWJBXDCQZIDFMZPDPVY/",
+        summary="A Charlotte-area homeowner installed four windows where "
+        "her neighbors had eight. Her HOA fined her $100 a day until the "
+        "bill passed $12,000 and placed a lien. She won at arbitration "
+        "and in court, the HOA was ordered to pay her attorney fees, and "
+        "the board said it would appeal.",
+    ),
+    Citation(
+        key="garage_auburn",
+        title="California HOA demands homeowners keep garages open or "
+        "pay $200",
+        source="10TV / WBNS",
+        url="https://www.10tv.com/article/news/nation-world/california-"
+        "hoa-demands-homeowners-keep-garages-open-or-pay-200/"
+        "530-013964f9-b64b-4495-8256-c7977b97e6be",
+        summary="A California HOA demanded that homeowners keep their "
+        "garage doors open, reportedly during business hours, or pay a "
+        "$200 fine.",
+    ),
+    Citation(
         key="ca_4735",
         title="California Civil Code §4735, Drought-Related "
         "Landscaping",

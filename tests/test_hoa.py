@@ -112,6 +112,54 @@ class CovenantTests(unittest.TestCase):
             self.assertGreaterEqual(parked["old.py"], 59)
             self.assertLess(parked["new.py"], 2)
 
+    def test_vendor_is_a_work_truck_the_board_ignores_the_law_on(self):
+        v = inspect("vendor/lib/x.go", "package x\n")
+        self.assertEqual(arts(v), ["X"])
+        self.assertIn("1976", v[0].detail)
+
+    def test_playhouse_looks_like_a_shed(self):
+        v = inspect("src/sandbox/try.py", "x = 1\n")
+        self.assertEqual(arts(v), ["XII"])
+        self.assertEqual(v[0].path, "src/sandbox/")
+        self.assertEqual(inspect("src/sandboxes.py", "x = 1\n"), [])
+
+    def test_pet_weight_limit(self):
+        self.assertEqual(inspect("src/a.py", "x = 1\n" * 1500), [])
+        v = inspect("src/a.py", "x = 1\n" * 5500)
+        self.assertEqual(arts(v), ["XIII"])
+        self.assertIn("55 lbs", v[0].detail)
+
+    def test_yard_signs_only_in_election_season(self):
+        readme = "# hi\n![CI](https://img.shields.io/badge/ci-ok-green)\n"
+        self.assertEqual(arts(inspect("README.md", readme)), ["III", "XIV"])
+        october = datetime(2026, 10, 15, 10, 0)
+        self.assertEqual(arts(inspect("README.md", readme, now=october)),
+                         ["III"])
+        self.assertEqual(covenants.election_day(2026).isoformat(),
+                         "2026-11-03")
+
+    def test_storm_shutters(self):
+        py = "try:\n    go()\nexcept Exception:\n    pass\n"
+        self.assertEqual(arts(inspect("src/a.py", py)), ["XV"])
+        self.assertEqual(arts(inspect("src/a.js", "try { f() } catch (e) {}\n")),
+                         ["XV"])
+        ok = "try:\n    go()\nexcept ValueError:\n    log()\n"
+        self.assertEqual(inspect("src/a.py", ok), [])
+
+    def test_windows_must_match(self):
+        v = inspect("src/a.py", "x = 1\r\ny = 2\r\n")
+        self.assertEqual(arts(v), ["XVI"])
+        self.assertEqual(inspect("src/a.py", "x = 1\ny = 2\n"), [])
+
+    def test_garage_doors_open_during_business_hours(self):
+        self.assertEqual(arts(inspect(".github/workflows/ci.yml", "on: push\n")),
+                         ["XVII"])
+        saturday = datetime(2026, 12, 12, 10, 0)
+        self.assertEqual(inspect(".github/workflows/ci.yml", "on: push\n",
+                                 now=saturday), [])
+        self.assertEqual(inspect(".github/workflows/ci.yml", "on: push\n",
+                                 now=TUESDAY_NIGHT), [])
+
     def test_node_modules_is_a_boat(self):
         v = inspect("web/node_modules", "")
         self.assertEqual(arts(v), ["X"])

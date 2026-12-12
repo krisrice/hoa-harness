@@ -85,6 +85,60 @@ You can also run `hoa citations` or `hoa citations <key>`.
 - **Used in:** Art. XI
 - **Summary:** An HOA advice column on community rules that ban parking in your own driveway and require vehicles to be kept in the garage, with an exception only 'to the extent that garage space is available.' (The Board's 30-minute street limit is its own embellishment. Apparently banning the driveway wasn't enough.)
 
+## `barfoot`: War hero wins battle over flagpole
+
+- **Source:** [The Washington Post, 2009-12-10](https://www.washingtonpost.com/archive/local/2009/12/10/war-hero-wins-battle-over-flagpole/ee975794-d5d4-46a3-951c-4542cc496940/)
+- **Used in:** Art. VIII
+- **Summary:** A Henrico County, VA HOA told Col. Van T. Barfoot, a 90-year-old Medal of Honor recipient, to take down his 21-foot flagpole or face legal action. It objected to the pole, not the flag. After a public outcry and Sen. Mark Warner's involvement, the HOA backed down in December 2009.
+
+## `meadows_trucks`: Florida HOA Insists New Law Meant To Stop Its Truck Ban Doesn't Apply Because Reasons
+
+- **Source:** [Jalopnik](https://www.jalopnik.com/florida-hoa-insists-new-law-meant-to-stop-its-truck-ban-1851596763/)
+- **Used in:** Art. X
+- **Summary:** After Florida's HB 1203 barred HOAs from banning pickup trucks in driveways, a Sarasota HOA kept enforcing its 1976 overnight pickup ban, arguing the new law didn't apply to its governing documents.
+
+## `playhouse_rockhill`: Rockhill HOA orders homeowners to remove child's playhouse from backyard
+
+- **Source:** [Independent American Communities, 2017-09-17](https://independentamericancommunities.com/2017/09/17/rockhill-hoa-orders-homeowners-to-remove-childs-playhouse-from-backyard/)
+- **Used in:** Art. XII
+- **Summary:** A Blue Springs, MO HOA ordered a family to remove their daughter's pink backyard playhouse because it looked like a shed, and sheds are prohibited by the covenants.
+
+## `playset_hud`: HUD files Fair Housing claim against GA HOA over children's backyard play set
+
+- **Source:** [Independent American Communities, 2016-11-14](https://independentamericancommunities.com/2016/11/14/hud-files-fair-housing-claim-against-ga-hoa-over-childrens-backyard-play-set/)
+- **Used in:** Art. XII
+- **Summary:** A Georgia HOA ordered a family to remove a slide attached to their deck within 12 days or face $25-per-day fines. HUD filed a Fair Housing claim, the board later rescinded the ban, and the case settled.
+
+## `san_vicente_dog`: Yes, California Condominium And Homeowner Associations Can Have A Dog Removed
+
+- **Source:** [HOA Law Blog (SwedelsonGottlieb), 2012-02-07](https://www.hoalawblog.com/yes_california_condominium_and_1/)
+- **Used in:** Art. XIII
+- **Summary:** In San Vicente Villas HOA v. Cohen (Cal. Ct. App. 2003, unpublished), the court agreed a roughly 55-pound dog could not stay under the association's 15-pound limit. The owner was ordered to pay $55,000 in attorney fees.
+
+## `tx_political_signs`: Texas H.B. 873 (2005), Regulation of Display of Political Signs (now Election Code §259.002)
+
+- **Source:** [Texas Legislature, 2005](https://www.legis.state.tx.us/tlodocs/79R/billtext/html/HB00873F.HTM)
+- **Used in:** Art. XIV
+- **Summary:** Texas had to pass a law so HOAs couldn't ban political yard signs from the 90th day before an election through the 10th day after. Outside that window, associations may still ban them.
+
+## `shutters_san_marino`: Shutters on idle homes stir feud
+
+- **Source:** [The Palm Beach Post (via CCFJ), 2008](http://www.ccfj.net/HOAFLshutterfeud.html)
+- **Used in:** Art. XV
+- **Summary:** The Isle of San Marino HOA in St. Lucie West, FL cited three couples for leaving hurricane shutters closed and warned of $50 daily fines up to $1,000.
+
+## `windows_charlotte`: HOA fines homeowner $12K because windows didn't match her neighbors
+
+- **Source:** [WSOC-TV, 2023-10-13](https://www.wsoctv.com/news/local/homeowner-facing-more-than-12000-fines-lien-sues-hoa-has-been-winning/YPU2JSGJWJBXDCQZIDFMZPDPVY/)
+- **Used in:** Art. XVI
+- **Summary:** A Charlotte-area homeowner installed four windows where her neighbors had eight. Her HOA fined her $100 a day until the bill passed $12,000 and placed a lien. She won at arbitration and in court, the HOA was ordered to pay her attorney fees, and the board said it would appeal.
+
+## `garage_auburn`: California HOA demands homeowners keep garages open or pay $200
+
+- **Source:** [10TV / WBNS](https://www.10tv.com/article/news/nation-world/california-hoa-demands-homeowners-keep-garages-open-or-pay-200/530-013964f9-b64b-4495-8256-c7977b97e6be)
+- **Used in:** Art. XVII
+- **Summary:** A California HOA demanded that homeowners keep their garage doors open, reportedly during business hours, or pay a $200 fine.
+
 ## `ca_4735`: California Civil Code §4735, Drought-Related Landscaping
 
 - **Source:** [California Legislature](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=4735)

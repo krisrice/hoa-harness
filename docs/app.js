@@ -161,6 +161,12 @@
     "LOT 12: FEATURE FLAG 31 FT TALL. $100.",
     "LOT 26: APPEAL DENIED. HEARING FEE $75.",
     "LOT 5: CHRISTMAS TREE EMOJI, DAY 8. $250.",
+    "LOT 11: sandbox/ DIRECTORY LOOKS LIKE A SHED. $25/DAY.",
+    "LOT 29: utils.py WEIGHS 55 LBS. LIMIT IS 15. $100.",
+    "LOT 8: 'build: passing' BADGE OUTSIDE ELECTION SEASON. $25.",
+    "LOT 16: except: pass. SHUTTERS CLOSED SINCE 2019. $50/DAY.",
+    "LOT 33: CRLF WINDOWS DON'T MATCH NEIGHBORS. $100/DAY.",
+    "LOT 2: .github/ GARAGE DOOR CLOSED AT 2 PM. $200.",
     "CLUBHOUSE: STILL CLOSED FOR RENOVATION (YEAR 4)."
   ];
   var tickerHtml = VIOLATIONS.map(function (v) { return "<span>" + v + "</span>"; }).join("");
