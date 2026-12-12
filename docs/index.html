@@ -35,7 +35,7 @@
   <div class="wrap">
     <a class="logo" href="#top">WHISPERING PINES R.O.A.<small>a gated repository community</small></a>
     <div class="nav-links">
-      <a href="#notice">Your Notice</a>
+      <a href="#inspect">Inspect a Repo</a>
       <a href="#paint">Paint</a>
       <a href="#covenants">CC&amp;Rs</a>
       <a href="#petition">Petition</a>
@@ -95,6 +95,36 @@
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ================================================================ -->
+<section id="inspect" class="dark">
+  <div class="wrap">
+    <div class="section-head">
+      <span class="eyebrow">ARCHITECTURAL REVIEW COMMITTEE &middot; ON-SITE INSPECTION</span>
+      <h2>Report a Neighbor</h2>
+      <p>Paste the URL of any public GitHub repository. The Board will walk the property, measure the grass, check the paint, count the trash cans, and draw up a statement of fines. The owner will never see it. You will.</p>
+    </div>
+    <form class="inspect-form" id="inspect-form" autocomplete="off">
+      <label class="sr-only" for="repo-url">Public GitHub repository URL</label>
+      <input id="repo-url" type="text" inputmode="url" spellcheck="false"
+             placeholder="https://github.com/owner/repo">
+      <button class="btn" type="submit" id="inspect-btn">Request Walk-Through ($25)</button>
+    </form>
+    <div class="chips inspect-chips" id="inspect-chips">
+      <span>Suggested lots:</span>
+      <button type="button" class="chip" data-repo="krisrice/hoa-harness">krisrice/hoa-harness (ourselves)</button>
+      <button type="button" class="chip" data-repo="expressjs/express">expressjs/express</button>
+      <button type="button" class="chip" data-repo="pallets/flask">pallets/flask</button>
+      <button type="button" class="chip" data-repo="sindresorhus/awesome">sindresorhus/awesome</button>
+    </div>
+    <p class="inspect-note">The Board only has jurisdiction over public GitHub repos. It inspects a sample of up to 40 files, and GitHub allows about 20 walk-throughs per hour per visitor. Nothing leaves your browser except requests to GitHub.</p>
+    <div class="term inspect-log hidden" id="inspect-log-wrap">
+      <div class="bar"><i></i><i></i><i></i>&nbsp;walk-through in progress &mdash; please keep dogs indoors</div>
+      <pre id="inspect-log"></pre>
+    </div>
+    <div id="report"></div>
   </div>
 </section>
 
@@ -475,5 +505,6 @@
 <div class="snow" id="snow" aria-hidden="true"></div>
 
 <script src="app.js"></script>
+<script src="inspect.js"></script>
 </body>
 </html>

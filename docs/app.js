@@ -643,4 +643,7 @@
           } }]);
     }
   });
+
+  // Shared with inspect.js.
+  window.WPROA = { charge: charge, toast: toast, slam: slam };
 })();

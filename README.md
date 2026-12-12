@@ -111,6 +111,17 @@ does not.
 python3 -m unittest discover -s tests
 ```
 
+## Report a Neighbor (on the website)
+
+The [homepage](https://krisrice.github.io/hoa-harness/#inspect) can inspect any
+public GitHub repository right in your browser. Paste a URL and the Board
+lists the files with GitHub's public API, opens a sample of up to 40 of them,
+and runs a JavaScript port of the Covenants (`docs/inspect.js`). Open pull
+requests count as cars parked on the street (Article XI). The report can be
+shared as a link: `https://krisrice.github.io/hoa-harness/#inspect=owner/repo`.
+GitHub allows about 60 unauthenticated API calls per hour per visitor, and
+each inspection uses 3.
+
 ## GitHub Pages
 
 The homepage lives in [`docs/`](docs/index.html). To publish it: in the
